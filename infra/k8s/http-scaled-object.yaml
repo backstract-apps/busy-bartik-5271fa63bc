@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: busy-bartik-5271fa63bc-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-f1d723-coll-cd7e1d12be6d425db650010dcd9e32cd/ # e.g. /infallible-naveen-... busy-bartik-5271fa63bc/
+  scaleTargetRef:
+    name: busy-bartik-5271fa63bc-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: busy-bartik-5271fa63bc-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
